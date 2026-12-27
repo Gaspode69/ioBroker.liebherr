@@ -130,7 +130,7 @@ Please report reproducible problems in the [GitHub issue tracker](https://github
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.1.1 (2026-12-27)
 
 * (Gaspode69) Retry transient polling failures after 30 seconds with capped exponential backoff and log retry delays and recovery
 

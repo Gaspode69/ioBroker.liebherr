@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "liebherr",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "news": {
+      "0.1.1": {
+        "en": "Retry transient polling failures after 30 seconds with capped exponential backoff and log retry delays and recovery",
+        "de": "Wiederholt vorübergehende Abfragefehler nach 30 Sekunden mit begrenztem exponentiellem Backoff",
+        "ru": "Повторите временные сбои опроса через 30 секунд с ограничением экспоненциального перерыва и задержек повторных попыток регистрации и восстановления",
+        "pt": "Repita falhas transitórias de sondagem após 30 segundos com recuo exponencial limitado e recuperação",
+        "nl": "Probeer tijdelijke peilingen na 30 seconden opnieuw uit te voeren met een beperkte exponentiële backoff, en log vertragingen bij nieuwe pogingen en herstel",
+        "fr": "Réessayez les échecs de sondage au bout de 30 secondes avec un retard exponentiel plafonné, des délais et une reprise",
+        "it": "Riprova i sondaggi transitori dopo 30 secondi con backoff esponenziale limitato e ritardi e ripristino",
+        "es": "Reintentar errores de sondeo transitorios después de 30 segundos con un retraso exponencial y registro de retrasos y recuperación",
+        "pl": "Ponownie próbuj przejściowych błędów ankietowania po 30 sekundach z ograniczonym wykładniczym cofaniem i opóźnieniami ponownej próby dziennika i odzyskiwaniem",
+        "uk": "Повторна спроба перехідних помилок опитування через 30 секунд із обмеженими експоненціальними затримками та відновленням повторних спроб у журналі",
+        "zh-cn": "30 秒后重试暂时轮询失败，上限为指数退避并记录重试延迟和恢复"
+      },
       "0.1.0": {
         "en": "Added writable IceMaker control with capability-based Max Ice support",
         "de": "Schreibbare IceMaker-Steuerung mit Max-Ice-Unterstützung hinzugefügt",
@@ -80,19 +93,6 @@
         "pl": "Włączono automatyczne publikowanie npm za pośrednictwem zaufanego publikowania GitHub",
         "uk": "Увімкнено автоматизовану публікацію npm через довірену публікацію GitHub",
         "zh-cn": "已通过 GitHub 可信发布启用 npm 自动发布"
-      },
-      "0.0.2-alpha.0": {
-        "en": "Added read-only SmartDevice HomeAPI device discovery and capability polling\nAdded encrypted API-key and polling-interval configuration\nAdded validated writes for target temperature, NightMode, PartyMode, SuperCool, and SuperFrost",
-        "de": "Hinzugefügt: Lesezugriff auf SmartDevice HomeAPI-Geräteerkennung und Funktionsabfrage\nVerschlüsselten API-Schlüssel und Abfrageintervallkonfiguration hinzugefügt\nValidierte Schreibvorgänge für Zieltemperatur, Nachtmodus, Partymodus, SuperCool und SuperFrost hinzugefügt.",
-        "ru": "Добавлена возможность обнаружения устройств SmartDevice HomeAPI в режиме только для чтения и опроса их возможностей.\nДобавлена конфигурация зашифрованного API-ключа и интервала опроса.\nДобавлены проверенные операции записи для целевой температуры, ночного режима, режима вечеринки, режима суперхолода и режима суперморозки.",
-        "pt": "Adicionada descoberta de dispositivos SmartDevice HomeAPI em modo somente leitura e consulta de capacidades.\nAdicionada configuração de chave de API criptografada e intervalo de sondagem\nAdicionadas gravações validadas para temperatura alvo, Modo Noturno, Modo Festa, SuperCool e SuperFrost.",
-        "nl": "Toegevoegde alleen-lezen SmartDevice HomeAPI-apparaatdetectie en -functionaliteitspeiling.\nVersleutelde API-sleutel en polling-intervalconfiguratie toegevoegd\nEr zijn gevalideerde schrijfbewerkingen toegevoegd voor de doeltemperatuur, NightMode, PartyMode, SuperCool en SuperFrost.",
-        "fr": "Ajout de la découverte des appareils SmartDevice HomeAPI en lecture seule et de l'interrogation des capacités\nAjout d'une clé API chiffrée et d'une configuration d'intervalle d'interrogation\nAjout de la validation des écritures pour la température cible, le mode Nuit, le mode Fête, le mode SuperFroid et le mode SuperGivré.",
-        "it": "Aggiunta la funzionalità di rilevamento e polling dei dispositivi SmartDevice HomeAPI in sola lettura.\nAggiunta la configurazione della chiave API crittografata e dell'intervallo di polling.\nAggiunte scritture validate per temperatura target, NightMode, PartyMode, SuperCool e SuperFrost",
-        "es": "Se agregó la detección de dispositivos y el sondeo de capacidades de SmartDevice HomeAPI de solo lectura.\nSe agregó la configuración de clave API cifrada e intervalo de sondeo.\nSe agregaron escrituras validadas para la temperatura objetivo, NightMode, PartyMode, SuperCool y SuperFrost.",
-        "pl": "Dodano funkcję wykrywania urządzeń SmartDevice HomeAPI tylko do odczytu i sondowania ich możliwości\nDodano zaszyfrowany klucz API i konfigurację interwału sondowania\nDodano zweryfikowane zapisy dla temperatury docelowej, trybu nocnego, trybu imprezy, SuperCool i SuperFrost",
-        "uk": "Додано можливість пошуку пристроїв SmartDevice HomeAPI та опитування можливостей лише для читання\nДодано зашифрований API-ключ та конфігурацію інтервалу опитування\nДодано перевірені записи для цільової температури, NightMode, PartyMode, SuperCool та SuperFrost",
-        "zh-cn": "新增只读 SmartDevice HomeAPI 设备发现和功能轮询\n新增加密 API 密钥和轮询间隔配置\n新增了对目标温度、夜间模式、派对模式、超级酷冷模式和超级冰霜模式的验证写入"
       }
     },
     "titleLang": {
