@@ -109,8 +109,12 @@ class Liebherr extends utils.Adapter {
     try {
       const errors = await this.pollOnce();
       if (errors.length === 0) {
+        const recovered = this.consecutiveFailures > 0;
         this.consecutiveFailures = 0;
         await this.setConnection(true);
+        if (recovered) {
+          this.log.info("HomeAPI polling recovered; resuming the configured polling interval");
+        }
       } else {
         this.consecutiveFailures++;
         await this.setConnection(false);
@@ -127,6 +131,11 @@ class Liebherr extends utils.Adapter {
       nextDelay = (0, import_retry.calculateRetryDelay)(this.pollingIntervalMs, this.consecutiveFailures, error);
     }
     if (!this.unloading) {
+      if (this.consecutiveFailures > 0) {
+        this.log.warn(
+          `HomeAPI polling failed (consecutive failures: ${this.consecutiveFailures}); next attempt in ${Math.ceil(nextDelay / 1e3)} seconds`
+        );
+      }
       this.pollTimer = this.setTimeout(() => void this.pollAndSchedule(), nextDelay);
     }
   }

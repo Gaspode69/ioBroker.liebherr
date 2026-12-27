@@ -24,6 +24,7 @@ module.exports = __toCommonJS(retry_exports);
 var import_homeApiClient = require("./homeApiClient");
 const MAX_RETRY_DELAY_MS = 15 * 60 * 1e3;
 const AUTH_RETRY_DELAY_MS = 5 * 60 * 1e3;
+const INITIAL_TRANSIENT_RETRY_DELAY_MS = 3e4;
 function calculateRetryDelay(baseDelayMs, consecutiveFailures, error) {
   var _a;
   if (error instanceof import_homeApiClient.LiebherrApiError) {
@@ -38,8 +39,9 @@ function calculateRetryDelay(baseDelayMs, consecutiveFailures, error) {
     }
   }
   if (error instanceof import_homeApiClient.LiebherrNetworkError || error instanceof import_homeApiClient.LiebherrApiError) {
-    const exponent = Math.min(Math.max(consecutiveFailures, 1), 5);
-    return Math.min(MAX_RETRY_DELAY_MS, baseDelayMs * 2 ** exponent);
+    const initialDelay = Math.min(baseDelayMs, INITIAL_TRANSIENT_RETRY_DELAY_MS);
+    const exponent = Math.min(Math.max(consecutiveFailures - 1, 0), 8);
+    return Math.min(MAX_RETRY_DELAY_MS, initialDelay * 2 ** exponent);
   }
   return baseDelayMs;
 }

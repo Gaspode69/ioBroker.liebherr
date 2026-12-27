@@ -2,6 +2,7 @@ import { LiebherrApiError, LiebherrNetworkError } from './homeApiClient';
 
 const MAX_RETRY_DELAY_MS = 15 * 60 * 1000;
 const AUTH_RETRY_DELAY_MS = 5 * 60 * 1000;
+const INITIAL_TRANSIENT_RETRY_DELAY_MS = 30_000;
 
 /**
  * Calculates a bounded retry delay for HomeAPI and transport failures.
@@ -27,8 +28,9 @@ export function calculateRetryDelay(baseDelayMs: number, consecutiveFailures: nu
 	}
 
 	if (error instanceof LiebherrNetworkError || error instanceof LiebherrApiError) {
-		const exponent = Math.min(Math.max(consecutiveFailures, 1), 5);
-		return Math.min(MAX_RETRY_DELAY_MS, baseDelayMs * 2 ** exponent);
+		const initialDelay = Math.min(baseDelayMs, INITIAL_TRANSIENT_RETRY_DELAY_MS);
+		const exponent = Math.min(Math.max(consecutiveFailures - 1, 0), 8);
+		return Math.min(MAX_RETRY_DELAY_MS, initialDelay * 2 ** exponent);
 	}
 
 	return baseDelayMs;
