@@ -167,7 +167,7 @@ Please report reproducible problems in the [GitHub issue tracker](https://github
 ## License
 MIT License
 
-Copyright (c) 2026 Gaspode69 <gaspode69@online.de>
+Copyright (c) 2026-2027 Gaspode69 <gaspode69@online.de>
 
 **No support is provided via email.**
 
